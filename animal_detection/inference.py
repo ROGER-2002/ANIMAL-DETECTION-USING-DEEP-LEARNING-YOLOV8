@@ -24,7 +24,7 @@ def detect_image(image: Image.Image, model: YOLO, confidence: float):
             x1, y1, x2, y2 = (float(value) for value in box.xyxy[0].tolist())
             detections.append(
                 {
-                    "Animal / class": result.names[class_id],
+                    "Model class": result.names[class_id],
                     "Confidence": float(box.conf.item()),
                     "x1": round(x1),
                     "y1": round(y1),
