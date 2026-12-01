@@ -15,7 +15,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The first model run may download the pretrained `yolov8n.pt` weights. This is the general COCO pretrained model; it does not recognize every species listed in the project report. Use a custom model trained on your animal dataset for those classes.
+The first model run may download the pretrained `yolov8n.pt` weights. This model predicts only the classes it was trained on. For example, COCO has no deer/fallow-deer class, so it may label a deer as another class such as `bird`, even with a high confidence score. The app warns when using the standard COCO weights and describes outputs as model predictions. Use custom weights trained on your labeled species for species-specific detection.
 
 ## 2. Run the app
 
@@ -23,7 +23,7 @@ The first model run may download the pretrained `yolov8n.pt` weights. This is th
 streamlit run app.py
 ```
 
-In the sidebar, leave `yolov8n.pt` selected for a quick demo, enter a weights path, or upload a trained `.pt` checkpoint. The confidence slider controls which detections are shown. Image inference displays boxes and a table of class, confidence, and bounding-box coordinates. Video inference processes up to the selected frame limit and creates a downloadable annotated AVI.
+In the sidebar, leave `yolov8n.pt` selected for a quick demo, enter a weights path, or upload a trained `.pt` checkpoint. The confidence slider controls which predictions are shown; it does not certify that a label is correct. Image inference displays boxes and a table of model class, confidence, and bounding-box coordinates. Video inference processes up to the selected frame limit and creates a downloadable annotated AVI.
 
 ## 3. Prepare a custom animal dataset
 
