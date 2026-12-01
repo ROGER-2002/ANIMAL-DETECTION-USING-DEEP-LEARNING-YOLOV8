@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ruff_cache/
+.streamlit/secrets.toml
+
+# Keep local datasets, checkpoints, and generated runs out of the public repository.
+datasets/
+configs/animals.yaml
+*.pt
+runs/
+outputs/
+OUTPUT/*
+!OUTPUT/.gitkeep
+INPUT/*
+!INPUT/.gitkeep
+
