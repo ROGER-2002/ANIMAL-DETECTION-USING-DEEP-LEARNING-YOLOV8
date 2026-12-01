@@ -70,10 +70,13 @@ ANIMAL DETECTION/
 ├── OUTPUT/                 # Saved results; ignored by Git
 ├── scripts/
 │   └── train.py             # YOLOv8 training command
+├── .editorconfig             # Consistent indentation and line endings
+├── .gitignore                # Excludes local data and model artifacts
+├── pyproject.toml             # Ruff formatting and lint settings
 ├── app.py                   # Streamlit application
 ├── requirements.txt
 └── README.md
 ```
 
-The repository also includes `.gitignore` so local media, datasets, trained weights, and run artifacts are not pushed to GitHub.
+`pyproject.toml` keeps Python formatting consistent with Ruff. The repository's `.gitignore` keeps local media, datasets, trained weights, and run artifacts out of GitHub.
 
