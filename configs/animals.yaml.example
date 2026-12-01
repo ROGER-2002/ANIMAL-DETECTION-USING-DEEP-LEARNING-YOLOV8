@@ -1,0 +1,11 @@
+# Copy to data/animals.yaml and adjust paths and class names to match your dataset.
+# Each image must have a matching YOLO-format .txt label file.
+path: ../datasets/animals
+train: images/train
+val: images/val
+test: images/test
+
+# Replace with the exact classes and order used by your label files.
+names:
+  0: animal
+
