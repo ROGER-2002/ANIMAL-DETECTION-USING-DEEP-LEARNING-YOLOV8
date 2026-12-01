@@ -209,7 +209,7 @@ else:
             st.subheader("Detections across processed frames")
             if totals:
                 st.dataframe(
-                    pd.DataFrame([{"Animal / class": name, "Detections": count} for name, count in sorted(totals.items())]),
+                    pd.DataFrame([{"Model class": name, "Detections": count} for name, count in sorted(totals.items())]),
                     hide_index=True,
                     use_container_width=True,
                 )
