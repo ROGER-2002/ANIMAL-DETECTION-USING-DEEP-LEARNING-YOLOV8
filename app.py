@@ -69,6 +69,17 @@ with st.sidebar:
         type=["pt"],
         help="An uploaded custom model takes precedence over the path above.",
     )
+    standard_coco_models = {"yolov8n.pt", "yolov8s.pt", "yolov8m.pt", "yolov8l.pt", "yolov8x.pt"}
+    using_coco_model = (
+        custom_weights_file is None
+        and Path(model_source.strip()).name.lower() in standard_coco_models
+    )
+    if using_coco_model:
+        st.warning(
+            "The pretrained COCO model has no deer or fallow-deer class. "
+            "It may label a deer as another class, such as bird. Confidence is not proof "
+            "that the species label is correct. Use deer-trained custom weights for deer detection."
+        )
     confidence = st.slider("Confidence threshold", min_value=0.05, max_value=0.95, value=0.55, step=0.05)
 
     st.divider()
@@ -90,8 +101,9 @@ st.markdown(
 
 st.write("")
 st.info(
-    "The default **yolov8n.pt** model recognizes the COCO classes it was pretrained on. "
-    "For the broader species set described in the project report, train a model on your labeled animal dataset and load its `best.pt` weights."
+    "The default **yolov8n.pt** model predicts from its fixed COCO class list. "
+    "Animals outside that list can be mislabeled, even when the confidence score looks high. "
+    "For your project species, train on labeled animal images and load the resulting `best.pt` weights."
 )
 
 if input_mode == "Image":
@@ -109,6 +121,8 @@ if input_mode == "Image":
 
             if st.session_state.get("image_result", (None,))[0] == uploaded_image.name:
                 _, original, annotated, detections = st.session_state["image_result"]
+                if using_coco_model:
+                    st.caption("These are model predictions, not verified species identifications.")
                 left, right = st.columns(2)
                 with left:
                     st.subheader("Original")
@@ -116,7 +130,7 @@ if input_mode == "Image":
                 with right:
                     st.subheader("Detections")
                     st.image(annotated, use_container_width=True)
-                st.metric("Animals detected", len(detections))
+                st.metric("Model detections", len(detections))
                 if detections:
                     st.dataframe(pd.DataFrame(detections), hide_index=True, use_container_width=True)
                 else:
@@ -140,10 +154,12 @@ elif input_mode == "Camera":
                 st.error(f"Could not run detection: {exc}")
         if "camera_result" in st.session_state:
             annotated, detections = st.session_state["camera_result"]
+            if using_coco_model:
+                st.caption("These are model predictions, not verified species identifications.")
             left, right = st.columns(2)
             left.image(image, caption="Captured image", use_container_width=True)
             right.image(annotated, caption="Detections", use_container_width=True)
-            st.metric("Animals detected", len(detections))
+            st.metric("Model detections", len(detections))
             if detections:
                 st.dataframe(pd.DataFrame(detections), hide_index=True, use_container_width=True)
 
