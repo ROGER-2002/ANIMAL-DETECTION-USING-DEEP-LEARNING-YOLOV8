@@ -114,4 +114,3 @@ def detect_video(
         for path in (input_path, output_path):
             if path and os.path.exists(path):
                 os.remove(path)
-

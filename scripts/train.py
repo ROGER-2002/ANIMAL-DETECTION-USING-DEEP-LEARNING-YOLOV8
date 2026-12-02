@@ -14,7 +14,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--batch", type=int, default=-1, help="-1 lets Ultralytics choose an auto batch size.")
     parser.add_argument("--device", default=None, help="Optional device such as 0, cpu, or mps.")
-    parser.add_argument("--project", default="runs/detect")
+    parser.add_argument(
+        "--project",
+        default=None,
+        help="Output root. Defaults to Ultralytics' runs/<task> directory.",
+    )
     parser.add_argument("--name", default="animal_yolov8")
     return parser.parse_args()
 
@@ -33,17 +37,19 @@ def main() -> None:
         "epochs": args.epochs,
         "imgsz": args.imgsz,
         "batch": args.batch,
-        "project": args.project,
         "name": args.name,
         "exist_ok": True,
     }
+    if args.project:
+        training_options["project"] = args.project
     if args.device:
         training_options["device"] = args.device
 
     model.train(**training_options)
-    print(f"Training complete. Best weights: {args.project}/{args.name}/weights/best.pt")
+    output_root = Path(args.project) if args.project else Path("runs") / "detect"
+    best_weights = output_root / args.name / "weights" / "best.pt"
+    print(f"Training complete. Best weights: {best_weights}")
 
 
 if __name__ == "__main__":
     main()
-

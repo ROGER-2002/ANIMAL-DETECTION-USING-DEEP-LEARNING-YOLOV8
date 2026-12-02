@@ -225,4 +225,3 @@ with st.expander("About this project"):
         measured test accuracy; evaluate a held-out dataset separately using precision, recall, and mAP.
         """
     )
-

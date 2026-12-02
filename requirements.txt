@@ -3,4 +3,3 @@ ultralytics>=8.2,<9
 opencv-python-headless>=4.8
 pandas>=2.0
 pillow>=10.0
-

@@ -1,2 +1,1 @@
 """Animal detection application modules."""
-
